@@ -27,8 +27,8 @@ impl ZellijPlugin for SimpleTabBar {
         for tab in &self.tabs {
             let num = tab.position + 1;
             if tab.active {
-                // Bold bright white for active tab
-                tabs_str.push_str(&format!("\u{1b}[1;97m {} \u{1b}[0m", num));
+                // Dark blue matching focused border (#3d59a1)
+                tabs_str.push_str(&format!("\u{1b}[1;38;2;61;89;161m {} \u{1b}[0m", num));
             } else {
                 // Dim gray for inactive tabs
                 tabs_str.push_str(&format!("\u{1b}[38;5;243m {} \u{1b}[0m", num));
